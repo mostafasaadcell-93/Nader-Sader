@@ -190,15 +190,60 @@ main{position:relative;z-index:3}
 .plaque .txt.ar{font-family:var(--ar);font-weight:700;direction:rtl;font-size:clamp(34px,7.2vw,82px);line-height:1.35}
 .plaque .sig{position:absolute;right:6%;bottom:7%;width:13%;opacity:.55}
 .plaque .sig .mark{background:#1c0d04}
-.form{display:grid;gap:20px}
-.form label{display:grid;gap:9px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
-.form input{font:inherit;font-size:17px;letter-spacing:0;text-transform:none;color:var(--cream);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:15px 16px;outline:0;transition:border-color .3s}
-.form input:focus{border-color:var(--amber)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:9px 15px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);transition:all .3s}
+.sec-sub{color:var(--muted);max-width:52ch;font-size:clamp(14.5px,1.3vw,17px)}
+.order-grid{grid-template-columns:.85fr 1.15fr;align-items:start}
+.stage{position:sticky;top:96px}
+.stage-cap{text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-top:26px}
+.plaque[data-tone=dark]{filter:brightness(.62) saturate(.9)}
+.plaque[data-tone=light]{filter:brightness(1.42) saturate(.8)}
+.plaque{transition:transform .25s ease-out,filter .5s ease}
+.wiz{border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,34px);background:linear-gradient(170deg,rgba(138,90,52,.14),rgba(138,90,52,.02) 55%),var(--bg2)}
+.prog{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:26px}
+.prog li{display:grid;gap:8px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);cursor:pointer;padding-top:10px;border-top:2px solid var(--line);transition:color .3s,border-color .3s}
+.prog li b{font-family:var(--serif);font-weight:300;font-size:20px;letter-spacing:0;line-height:1}
+.prog li.on{color:var(--cream);border-color:var(--amber)}.prog li.on b{color:var(--amber)}
+.prog li.done{color:var(--muted);border-color:rgba(232,167,101,.45)}
+.pane{border:0;min-width:0;display:none;gap:20px;animation:pane .45s cubic-bezier(.2,.7,.2,1)}
+.pane.on{display:grid}
+@keyframes pane{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.pane legend{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin-bottom:18px;padding:0}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.type{display:grid;gap:5px;justify-items:start;text-align:left;padding:16px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02);transition:border-color .3s,background .3s,transform .3s}
+.type svg{width:30px;height:30px;color:var(--amber);margin-bottom:6px}
+.type b{font-weight:500;font-size:14.5px;line-height:1.25}
+.type small{font-size:12px;color:var(--muted);line-height:1.35}
+.type:hover{border-color:rgba(232,167,101,.5);transform:translateY(-2px)}
+.type[aria-pressed=true]{border-color:var(--amber);background:rgba(232,167,101,.12)}
+.f{display:grid;gap:9px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.f i{font-style:normal;letter-spacing:.1em;color:var(--dim);text-transform:none;font-size:11.5px;margin-left:6px}
+.f input,.f textarea{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;color:var(--cream);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:14px 15px;outline:0;width:100%;transition:border-color .3s;resize:vertical;color-scheme:dark}
+.f input:focus,.f textarea:focus{border-color:var(--amber)}
+.f input.miss{border-color:#e0694a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;letter-spacing:0;text-transform:none}
+.chip{padding:9px 15px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--muted);transition:all .3s}
 .chip[aria-pressed=true]{background:var(--cream);color:var(--bg);border-color:var(--cream);font-weight:400}
-.form .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.tones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;letter-spacing:0;text-transform:none}
+.tone{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--muted);text-align:left;transition:all .3s}
+.tone i{flex:none;width:22px;height:22px;border-radius:50%;margin:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.tone[aria-pressed=true]{border-color:var(--amber);color:var(--cream);background:rgba(232,167,101,.1)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+.check{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--muted);padding:13px 0;cursor:pointer}
+.check input{width:19px;height:19px;accent-color:var(--amber);flex:none}
+.ticket{border:1px dashed rgba(232,167,101,.4);border-radius:14px;padding:16px 18px;background:rgba(0,0,0,.22)}
+.ticket h4{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber);font-weight:400;margin-bottom:10px}
+.ticket dl{display:grid;gap:7px}
+.ticket dl div{display:grid;grid-template-columns:96px 1fr;gap:10px;font-size:13.5px}
+.ticket dt{color:var(--dim)}.ticket dd{color:var(--cream);overflow-wrap:anywhere}
+.ticket .empty{color:var(--dim);font-size:13px}
+.send{display:flex;gap:10px;flex-wrap:wrap}
+.send .pill{flex:1 1 200px;justify-content:center;padding:15px 20px}
+.send svg{width:18px;height:18px}
+.wiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.ghost{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:12px 4px}
+#next{padding:13px 30px}#next:disabled{opacity:.35;cursor:not-allowed}
 .note{font-size:12.5px;color:var(--dim);min-height:1.6em}
+@media(max-width:900px){.order-grid{grid-template-columns:1fr}.stage{position:static;max-width:300px;margin:0 auto;width:100%;padding-bottom:4px}.plaque .txt{font-size:clamp(34px,11vw,54px)}.plaque .txt.ar{font-size:clamp(30px,9.5vw,48px)}.stage-cap{margin-top:22px}}
+@media(max-width:560px){.types{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.tones{grid-template-columns:1fr}.type small{display:none}.ticket dl div{grid-template-columns:84px 1fr}}
 
 footer{background:var(--bg2);border-top:1px solid var(--line);padding:46px 0 calc(40px + env(safe-area-inset-bottom))}
 .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
@@ -300,34 +345,73 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:46px 0 cal
   <section id="order" class="solid">
     <div class="wrap">
       <div class="sec-h reveal">
-        <p class="eyebrow">Your turn</p>
-        <h2>Type a name. <em>See it in wood.</em></h2>
+        <p class="eyebrow">Order yours</p>
+        <h2>Four quick steps. <em>One piece made for you.</em></h2>
+        <p class="sec-sub">Nothing to pay here. You send the idea, Nader replies with a sketch, a price and a delivery date.</p>
       </div>
       <div class="order-grid">
         <div class="stage reveal" id="stage">
-          <div class="plaque" id="plaque"><div class="txt" id="ptxt">Your Family</div><div class="sig"><span class="mark"></span></div></div>
+          <div class="plaque" id="plaque" data-tone="warm"><div class="txt" id="ptxt">Your Family</div><div class="sig"><span class="mark"></span></div></div>
+          <p class="stage-cap">Live preview of your engraving</p>
         </div>
-        <form class="form reveal" id="form" onsubmit="return false">
-          <label>What should it say?
-            <input id="pin" type="text" maxlength="24" value="Your Family" autocomplete="off" placeholder="A name, a word, a date">
-          </label>
-          <label>What kind of piece?
-            <div class="chips" id="chips">
-              <button type="button" class="chip" aria-pressed="true">Family sign</button>
-              <button type="button" class="chip" aria-pressed="false">Memory panel</button>
-              <button type="button" class="chip" aria-pressed="false">Family tree</button>
-              <button type="button" class="chip" aria-pressed="false">Gift box</button>
-              <button type="button" class="chip" aria-pressed="false">Something else</button>
+        <form class="wiz reveal" id="wiz" novalidate onsubmit="return false">
+          <ol class="prog" id="prog">
+            <li class="on"><b>1</b><span>Piece</span></li><li><b>2</b><span>Design</span></li><li><b>3</b><span>Story</span></li><li><b>4</b><span>Send</span></li>
+          </ol>
+          <fieldset class="pane on">
+            <legend>What are we making?</legend>
+            <div class="types" id="types"><button type="button" class="type" data-v="Family sign" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="13" rx="2.5"/><path d="M9 13.5h9M21.5 20v3.5M19.5 26.5a2 2 0 0 1 4 0z"/></svg><b>Family sign</b><small>A name for the door or the wall</small></button><button type="button" class="type" data-v="Memory panel" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="2.5"/><circle cx="14" cy="13" r="3.5"/><path d="M10 23c3-4 8-1 12-6"/></svg><b>Memory panel</b><small>A scene or a story carved in relief</small></button><button type="button" class="type" data-v="Family tree or map" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28V17M16 17l-6 3M16 20l6 2"/><path d="M16 4c-5 0-8 3.5-8 7 0 3 2.5 6 8 6s8-3 8-6c0-3.5-3-7-8-7z"/></svg><b>Family tree or map</b><small>Your people, your places</small></button><button type="button" class="type" data-v="Keepsake box" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27S5 20.5 5 12.5A5.5 5.5 0 0 1 16 10a5.5 5.5 0 0 1 11 2.5C27 20.5 16 27 16 27z"/><path d="M11 14h10"/></svg><b>Keepsake box</b><small>Opens to a hidden message</small></button><button type="button" class="type" data-v="Sculpture or desk piece" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12c6 5 14 5 21-3-2 9-12 12-21 3z"/><path d="M14 18.5V23M9 26.5c0-2 3-3.5 7-3.5s7 1.5 7 3.5z"/></svg><b>Sculpture or desk piece</b><small>A shape made to be held</small></button><button type="button" class="type" data-v="Something else" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v6M16 21v6M5 16h6M21 16h6M9 9l3.5 3.5M19.5 19.5L23 23M23 9l-3.5 3.5M12.5 19.5L9 23"/></svg><b>Something else</b><small>Describe it, we will figure it out</small></button></div>
+          </fieldset>
+          <fieldset class="pane">
+            <legend>Make it yours</legend>
+            <label class="f"><span>Engraving <i>optional</i></span>
+              <input id="pin" type="text" maxlength="28" autocomplete="off" placeholder="A name, a word, a date. Arabic or English">
+            </label>
+            <div class="f">Wood tone
+              <div class="tones" id="tones">
+                <button type="button" class="tone" data-v="Dark walnut" aria-pressed="false"><i style="background:#3b2313"></i>Dark walnut</button>
+                <button type="button" class="tone" data-v="Warm natural" aria-pressed="true"><i style="background:#8a5a34"></i>Warm natural</button>
+                <button type="button" class="tone" data-v="Light olive" aria-pressed="false"><i style="background:#c99a62"></i>Light olive</button>
+              </div>
             </div>
-          </label>
-          <div class="row">
-            <a class="pill fill" id="send" href="https://ig.me/m/nadersader.lb" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>
-              Send this idea
-            </a>
-            <a class="pill" href="https://www.instagram.com/nadersader.lb/" target="_blank" rel="noopener">@nadersader.lb</a>
-          </div>
-          <p class="note" id="note">Your idea is copied, then Instagram opens so you can paste it to Nader.</p>
+            <div class="f">Size
+              <div class="chips" id="sizes"><button type="button" class="chip" aria-pressed="false">Small, for a desk</button><button type="button" class="chip" aria-pressed="false">Medium, for a shelf</button><button type="button" class="chip" aria-pressed="false">Large, for a wall</button><button type="button" class="chip" aria-pressed="false">Not sure yet</button></div>
+            </div>
+          </fieldset>
+          <fieldset class="pane">
+            <legend>Tell us the story</legend>
+            <div class="f">Occasion
+              <div class="chips" id="occ"><button type="button" class="chip" aria-pressed="false">Wedding</button><button type="button" class="chip" aria-pressed="false">Birthday</button><button type="button" class="chip" aria-pressed="false">New home</button><button type="button" class="chip" aria-pressed="false">New baby</button><button type="button" class="chip" aria-pressed="false">In memory</button><button type="button" class="chip" aria-pressed="false">Corporate gift</button><button type="button" class="chip" aria-pressed="false">Just because</button></div>
+            </div>
+            <label class="f"><span>Your idea <i>optional</i></span>
+              <textarea id="story" rows="3" maxlength="400" placeholder="Who is it for? What should it remember?"></textarea>
+            </label>
+            <div class="two">
+              <label class="f"><span>Needed by <i>optional</i></span><input id="due" type="date"></label>
+              <label class="check"><input id="hasref" type="checkbox"><span>I have a photo or sketch to send in the chat</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="pane">
+            <legend>Where should it go?</legend>
+            <div class="two">
+              <label class="f">Your name<input id="cname" type="text" autocomplete="name" placeholder="Full name"></label>
+              <label class="f"><span>Phone <i>optional</i></span><input id="cphone" type="tel" autocomplete="tel" placeholder="+961"></label>
+            </div>
+            <div class="f">Getting it to you
+              <div class="chips" id="deliv"><button type="button" class="chip" aria-pressed="true">Delivery</button><button type="button" class="chip" aria-pressed="false">Pickup from the workshop</button></div>
+            </div>
+            <label class="f"><span>Area <i>optional</i></span><input id="area" type="text" autocomplete="address-level2" placeholder="City or area in Lebanon"></label>
+            <div class="ticket"><h4>Your order</h4><dl id="sum"></dl></div>
+            <div class="send">
+              <a class="pill fill" id="sendwa" href="https://wa.me/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.2 3.9c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.1 2.9c.2.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5v-.5L9.9 8.2c-.2-.5-.4-.5-.6-.5z"/></svg>
+                Send on WhatsApp
+              </a>
+              <a class="pill" id="sendig" href="https://ig.me/m/nadersader.lb" target="_blank" rel="noopener">Send on Instagram</a>
+            </div>
+            <p class="note" id="note">Your order opens as a ready-written message. Nothing is sent until you press send.</p>
+          </fieldset>
+          <div class="wiz-nav"><button type="button" id="back" class="ghost">Back</button><button type="button" id="next" class="pill fill">Next</button></div>
         </form>
       </div>
     </div>

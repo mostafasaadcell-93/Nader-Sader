@@ -7,12 +7,12 @@ const A = {
   feather:'assets/feather.webp', horn:'assets/horn.webp', sabaho:'assets/sabaho.webp'
 };
 const PIECES = [
-  {k:'compass',  t:'The Compass',      ar:'البوصلة',      tag:'Relief panel · hand-carved', d:'For the person who reached out a hand and led the way out of the dark.'},
-  {k:'daher',    t:'The Family Bell',  ar:'جرس العيلة',   tag:'Entrance sign · live edge',  d:'A name at the door and a bell to ring. The simplest idea often carries the most.'},
-  {k:'homelands',t:'Two Homelands',    ar:'شجرة العيلة',  tag:'Family tree · wall piece',   d:'A family tree told as two maps, one for each place the family calls home.'},
-  {k:'feather',  t:'The Poet’s Quill', ar:'ريشة الشاعر',  tag:'Sculpture · tribute',        d:'A carved feather for a poet, his name written into the grain beside it.'},
-  {k:'horn',     t:'The Horn',         ar:'منحوتة',        tag:'Sculpture · personalised',   d:'Shaped by hand into one clean curve and set on a base that carries a name.'},
-  {k:'sabaho',   t:'Sabaho',           ar:'صباحو',         tag:'Desk piece · engraved',      d:'Good morning, in wood. A word, a name and room for a single flower.'}
+  {k:'compass',  ds:.17, o:'Memory panel', t:'The Compass',      ar:'البوصلة',      tag:'Relief panel · hand-carved', d:'For the person who reached out a hand and led the way out of the dark.'},
+  {k:'daher',    ds:.30, o:'Family sign', t:'The Family Bell',  ar:'جرس العيلة',   tag:'Entrance sign · live edge',  d:'A name at the door and a bell to ring. The simplest idea often carries the most.'},
+  {k:'homelands',ds:.24, o:'Family tree or map', t:'Two Homelands',    ar:'شجرة العيلة',  tag:'Family tree · wall piece',   d:'A family tree told as two maps, one for each place the family calls home.'},
+  {k:'feather',  ds:.34, o:'Sculpture or desk piece', t:'The Poet’s Quill', ar:'ريشة الشاعر',  tag:'Sculpture · tribute',        d:'A carved feather for a poet, his name written into the grain beside it.'},
+  {k:'horn',     ds:.42, o:'Sculpture or desk piece', t:'The Horn',         ar:'منحوتة',        tag:'Sculpture · personalised',   d:'Shaped by hand into one clean curve and set on a base that carries a name.'},
+  {k:'sabaho',   ds:.32, o:'Sculpture or desk piece', t:'Sabaho',           ar:'صباحو',         tag:'Desk piece · engraved',      d:'Good morning, in wood. A word, a name and room for a single flower.'}
 ];
 const root = document.documentElement, body = document.body;
 root.style.setProperty('--logo', `url("${A.logo}")`);
@@ -26,7 +26,7 @@ const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* captions */
 const capsEl = $('#caps');
-capsEl.innerHTML = PIECES.map((p,i)=>`<article class="cap" data-i="${i}"><span class="tag">${p.tag}</span><h3>${p.t}<span lang="ar">${p.ar}</span></h3><p>${p.d}</p><a href="#order">Request one like it</a></article>`).join('');
+capsEl.innerHTML = PIECES.map((p,i)=>`<article class="cap" data-i="${i}"><span class="tag">${p.tag}</span><h3>${p.t}<span lang="ar">${p.ar}</span></h3><p>${p.d}</p><a href="#order" data-piece="${i}">Order one like it</a></article>`).join('');
 const capEls = $$('.cap');
 
 /* ───────── helpers: noise + wood ───────── */
@@ -90,7 +90,7 @@ async function boot(){
   setBar(.12);
 
   /* load */
-  const [logoImg, ...photoImgs] = await Promise.all([loadImg(A.logo), ...PIECES.map(p=>loadImg(A[p.k]))]);
+  const [logoImg, ...pImgs] = await Promise.all([loadImg(A.logo), ...PIECES.flatMap(p=>[loadImg(A[p.k]), loadImg(`assets/${p.k}_d.png`), loadImg(`assets/${p.k}_n.webp`)])]);
   setBar(.4);
   await Promise.race([
     Promise.all([document.fonts.load('700 60px "Aref Ruqaa"','خلي'), document.fonts.load('400 60px "Allura"','Ab'), document.fonts.load('300 40px "Fraunces"','Ab')]).catch(()=>{}),
@@ -236,20 +236,25 @@ async function boot(){
   const gal = new THREE.Group(); scene.add(gal);
   const boards = [];
   const lampMat = new THREE.SpriteMaterial({map:dot,color:0xffb26b,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.3});
-  const mFrame = woodMat(tPlank,tPlankB,{roughness:.6, clearcoat:.2});
+  // every piece is a real relief mesh: the photo is wrapped over geometry displaced by its depth map,
+  // cut to the piece's outline, with stacked back layers for thickness
+  const lite = Math.min(innerWidth,innerHeight)<700;
+  const imgTex = (im,srgb) => { const t=new THREE.Texture(im); if(srgb) t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=Math.min(8,maxAniso); t.needsUpdate=true; return t; };
   PIECES.forEach((p,i)=>{
-    const img=photoImgs[i], ar=img.width/img.height, S=1.86;
+    const img=pImgs[i*3], ar=img.width/img.height, S=1.9;
     const w = ar>=1 ? S : S*ar, h = ar>=1 ? S/ar : S;
-    const g = new THREE.Group();
-    const fgeo = new THREE.ExtrudeGeometry(roundRect(w+.16,h+.16,.05),{depth:.07,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:4,curveSegments:8});
-    fgeo.translate(0,0,-.09-.02); planarUV(fgeo,-(w+.2)/2,(w+.2)/2,-(h+.2)/2,(h+.2)/2);
-    g.add(new THREE.Mesh(fgeo,mFrame));
-    const t=new THREE.Texture(img); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=Math.min(8,maxAniso); t.needsUpdate=true;
-    const ph=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({map:t, toneMapped:false}));
-    ph.position.z=.004; g.add(ph);
-    const lamp=new THREE.Sprite(lampMat); lamp.scale.set(2.6,2.6,1); lamp.position.set(0,h/2+1.2,-.9); g.add(lamp);
+    const tC=imgTex(img,true), tD=imgTex(pImgs[i*3+1],false), tN=imgTex(pImgs[i*3+2],false);
+    const g = new THREE.Group(), obj = new THREE.Group(), inner = new THREE.Group(); g.add(obj); obj.add(inner); inner.position.z=-p.ds*.4;
+    const seg = lite?130:190, sx=Math.round(seg*(ar>=1?1:ar)), sy=Math.round(seg*(ar>=1?1/ar:1));
+    const front = new THREE.Mesh(new THREE.PlaneGeometry(w,h,sx,sy), new THREE.MeshStandardMaterial({map:tC, alphaTest:.5, alphaToCoverage:true,
+      color:0x9c9c9c, displacementMap:tD, displacementScale:p.ds, normalMap:tN, normalScale:new THREE.Vector2(1.3,1.3), roughness:.6, metalness:0, envMapIntensity:.3,
+      emissive:0xffffff, emissiveMap:tC, emissiveIntensity:.44}));
+    front.frustumCulled=false; inner.add(front);
+    const bgeo=new THREE.PlaneGeometry(w,h), bmat=new THREE.MeshBasicMaterial({map:tC, color:0x2e1b0e, alphaTest:.5, alphaToCoverage:true});
+    for(let k=1;k<=9;k++){ const m=new THREE.Mesh(bgeo,bmat); m.position.z=-k*.011; inner.add(m); }
+    const lamp=new THREE.Sprite(lampMat); lamp.scale.set(3.2,3.2,1); lamp.position.set(0,.2,-1.3); g.add(lamp);
     gal.add(g);
-    boards.push({g,w,h,side:i%2?1:-1,z:0,x0:0,r0:0,pose:null});
+    boards.push({g,obj,w,h,side:i%2?1:-1,z:0,x0:0,r0:0,pose:null});
   });
 
   /* workbench + standing planks for depth */
@@ -371,14 +376,16 @@ async function boot(){
       pos.lerpVectors(tmpA,boards[0].pose.pos,e); look.lerpVectors(tmpB,boards[0].pose.look,e);
       targetRoll=Math.sin(e*Math.PI)*-.06;
     } else {
-      const f=Math.min(boards.length-1,worksP*(boards.length-1)/.93), i=Math.min(boards.length-2,Math.floor(f)), s=sstep(.22,.78,f-i); gi=i; gfr=f-i;
+      const f=Math.min(boards.length-1,worksP*(boards.length-1)/.93), i=Math.min(boards.length-2,Math.floor(f)), s=sstep(.26,.8,f-i); gi=i; gfr=f-i;
       pos.lerpVectors(boards[i].pose.pos,boards[i+1].pose.pos,s); look.lerpVectors(boards[i].pose.look,boards[i+1].pose.look,s);
       pos.y += Math.sin(s*Math.PI)*.12; targetRoll=Math.sin(s*Math.PI)*.05*(i%2?1:-1);
     }
 
     gal.visible = heroP>.4;
-    for(let j=0;j<boards.length;j++){ const b=boards[j], L = gi<0?0 : j<gi?1 : j===gi?sstep(.02,.52,gfr) : 0;
-      b.g.position.x = b.x0 + b.side*L*(portrait?2.3:2.8); b.g.position.z = b.z - L*.5; b.g.rotation.y = b.r0 - b.side*L*1.2; }
+    for(let j=0;j<boards.length;j++){ const b=boards[j], L = gi<0?0 : j<gi?1 : j===gi?sstep(.2,.58,gfr) : 0;
+      const sc = gi<0 ? (j===0?sstep(.02,.7,transP):0) : j<=gi?1 : j===gi+1?sstep(.12,.6,gfr) : 0; b.g.visible=sc>.002; b.g.scale.setScalar(Math.max(.002,sc));
+      b.g.position.x = b.x0 + b.side*L*(portrait?2.3:2.8); b.g.position.z = b.z - L*.5; b.g.rotation.y = b.r0 - b.side*L*1.2;
+      b.obj.rotation.y = Math.sin(tSec*.6+j*1.7)*.34 + px*.2; b.obj.rotation.x = Math.sin(tSec*.43+j)*.07 - py*.1; b.obj.position.y = Math.sin(tSec*.8+j*2.1)*.03; }
     benchMat.opacity=sstep(.55,1,craftP+transP);
     /* slab */
     const sOut=heroP*heroP;
@@ -477,16 +484,55 @@ $$('.step').forEach(el=>{
   el.addEventListener('pointerleave',()=>{ el.style.transform=''; });
 });
 
-// engraving preview
-const plaque=$('#plaque'), ptxt=$('#ptxt'), pin=$('#pin'), note=$('#note'), send=$('#send');
-let kind='Family sign';
+// ───────── order builder ─────────
+const WHATSAPP = '';   // Nader's WhatsApp number in international format, digits only (e.g. 9617XXXXXXX). Empty = customer picks the chat.
+const plaque=$('#plaque'), ptxt=$('#ptxt'), pin=$('#pin'), note=$('#note');
 const isAr = s => /[\u0600-\u06FF]/.test(s);
-const sync = () => { const v=pin.value.trim()||'Your Family'; ptxt.textContent=v; ptxt.classList.toggle('ar',isAr(v)); ptxt.lang=isAr(v)?'ar':'en';
-  ptxt.style.fontSize = v.length>14 ? `clamp(${isAr(v)?26:30}px,${isAr(v)?5.2:6}vw,${isAr(v)?60:68}px)` : ''; };
-pin.addEventListener('input',sync); sync();
-$('#chips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; $$('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b)); kind=b.textContent; });
-send.addEventListener('click',()=>{ const msg=`Hi Nader, I’d like to order a piece.\nType: ${kind}\nEngraving: “${ptxt.textContent}”`;
-  try{ navigator.clipboard&&navigator.clipboard.writeText(msg).then(()=>{ note.textContent='Copied. Paste it into the chat with Nader.'; }).catch(()=>{}); }catch(e){} });
+const O = { type:'', inspired:'', text:'', tone:'Warm natural', size:'', occasion:'', story:'', due:'', ref:false, name:'', phone:'', delivery:'Delivery', area:'' };
+const panes=$$('.pane'), progEls=$$('#prog li'), nextB=$('#next'), backB=$('#back'), sumEl=$('#sum');
+let step=0;
+const fmtDate = v => { if(!v) return ''; const d=new Date(v+'T12:00:00'); return isNaN(d)?v:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); };
+const rows = () => [
+  ['Piece', O.type + (O.inspired?` (like “${O.inspired}”)`:'')], ['Engraving', O.text?`“${O.text}”`:''], ['Wood tone', O.tone], ['Size', O.size],
+  ['Occasion', O.occasion], ['Needed by', fmtDate(O.due)], ['Idea', O.story], ['Reference', O.ref?'Photo or sketch to follow in chat':''],
+  ['Name', O.name], ['Phone', O.phone], ['Delivery', O.delivery + (O.area?`, ${O.area}`:'')]
+].filter(r=>r[1] && r[1].trim());
+const message = () => 'Hello Nader, I’d like to order a piece.\n\n' + rows().map(r=>`• ${r[0]}: ${r[1]}`).join('\n') + '\n\nSent from nadersader website';
+function render(){
+  const v=O.text||'Your Family'; ptxt.textContent=v; ptxt.classList.toggle('ar',isAr(v)); ptxt.lang=isAr(v)?'ar':'en';
+  ptxt.style.fontSize = v.length>14 ? `clamp(${isAr(v)?24:28}px,${isAr(v)?4.6:5.4}vw,${isAr(v)?54:62}px)` : '';
+  plaque.dataset.tone = O.tone.split(' ')[0].toLowerCase();
+  const r=rows(); sumEl.innerHTML = r.length ? r.map(x=>`<div><dt>${x[0]}</dt><dd></dd></div>`).join('') : '<p class="empty">Your choices will appear here as you go.</p>';
+  $$('#sum dd').forEach((dd,i)=>dd.textContent=r[i][1]);
+  const txt=encodeURIComponent(message());
+  $('#sendwa').href = `https://wa.me/${WHATSAPP}?text=${txt}`;
+  nextB.disabled = step===0 && !O.type;
+}
+function go(n){
+  step=Math.max(0,Math.min(panes.length-1,n));
+  panes.forEach((p,i)=>p.classList.toggle('on',i===step));
+  progEls.forEach((li,i)=>{ li.classList.toggle('on',i===step); li.classList.toggle('done',i<step); });
+  backB.style.visibility = step?'visible':'hidden'; nextB.style.display = step===panes.length-1?'none':'';
+  render();
+}
+const pick = (wrap,key,cb) => $(wrap).addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+  $$(wrap+' button').forEach(c=>c.setAttribute('aria-pressed',c===b)); O[key]=b.dataset.v||b.textContent.trim(); render(); cb&&cb(); });
+pick('#types','type',()=>{ O.inspired=''; setTimeout(()=>go(1),260); });
+pick('#tones','tone'); pick('#sizes','size'); pick('#occ','occasion'); pick('#deliv','delivery');
+const bind = (id,key,ev='input') => $(id).addEventListener(ev,e=>{ O[key]= e.target.type==='checkbox' ? e.target.checked : e.target.value.trim(); render(); });
+bind('#pin','text'); bind('#story','story'); bind('#due','due','change'); bind('#hasref','ref','change'); bind('#cname','name'); bind('#cphone','phone'); bind('#area','area');
+const wizEl=$('#wiz'), settle=()=>{ const t=wizEl.getBoundingClientRect().top; if(t<70) window.scrollBy({top:t-84,behavior:'smooth'}); };
+nextB.addEventListener('click',()=>{ go(step+1); settle(); }); backB.addEventListener('click',()=>{ go(step-1); settle(); });
+progEls.forEach((li,i)=>li.addEventListener('click',()=>{ if(i<=step || O.type) go(i); }));
+const needName = e => { if(O.name) return true; e.preventDefault(); const f=$('#cname'); f.classList.add('miss'); f.focus(); note.textContent='Add your name so Nader knows who is asking.'; return false; };
+$('#cname').addEventListener('input',e=>e.target.classList.remove('miss'));
+$('#sendwa').addEventListener('click',e=>{ if(needName(e)) note.textContent='WhatsApp is opening with your order written out. Just press send.'; });
+$('#sendig').addEventListener('click',e=>{ if(!needName(e)) return;
+  try{ navigator.clipboard&&navigator.clipboard.writeText(message()).then(()=>{ note.textContent='Order copied. Paste it into the Instagram chat with Nader.'; }).catch(()=>{}); }catch(err){} });
+// "Order one like it" from the gallery pre-fills the piece
+document.addEventListener('click',e=>{ const a=e.target.closest('a[data-piece]'); if(!a) return; const p=PIECES[+a.dataset.piece];
+  O.type=p.o; O.inspired=p.t; $$('#types button').forEach(c=>c.setAttribute('aria-pressed',(c.dataset.v||c.textContent.trim())===p.o)); go(1); });
+go(0);
 const stage=$('#stage');
 const tiltTo=(x,y)=>{ plaque.style.setProperty('--ry',(x-.5)*34+'deg'); plaque.style.setProperty('--rx',(.5-y)*24+'deg'); plaque.style.setProperty('--gx',x*100+'%'); plaque.style.setProperty('--gy',y*100+'%'); };
 stage.addEventListener('pointermove',e=>{ const r=stage.getBoundingClientRect(); tiltTo((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height); });
