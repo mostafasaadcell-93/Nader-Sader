@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0906">
+<title>Nader Sader · Handmade Woodwork</title>
+<meta name="description" content="Nader Sader. Handmade woodwork from Lebanon, carved around your memories.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@6/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@6/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@6/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@6/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@6/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@6/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/aref-ruqaa@6/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/aref-ruqaa@6/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/allura@6/400.css">
+<style>
+:root{
+  --bg:#0e0906; --bg2:#17100a; --bg3:#21160d;
+  --cream:#f2e8d9; --muted:#b7a48d; --dim:#7d6c59;
+  --amber:#e8a765; --ember:#ff8a3c; --wood:#8a5a34;
+  --line:rgba(242,232,217,.14);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ar:"Aref Ruqaa","Geeza Pro","Noto Naskh Arabic",serif;
+  --script:"Allura","Snell Roundhand",cursive;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:300;color:var(--cream);background:var(--bg);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden;height:100vh;height:100svh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[lang=ar]{font-family:var(--ar);direction:rtl;line-height:1.5}
+
+#gl{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 85% at 50% 45%,transparent 45%,rgba(8,5,3,.72) 100%)}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:3}
+
+/* brand mark */
+.mark{display:block;aspect-ratio:1260/760;background:var(--cream);
+  -webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:calc(14px + env(safe-area-inset-top)) var(--pad) 14px;
+  transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s,background .4s;transform:translateY(-110%);opacity:0}
+.ready .nav{transform:none;opacity:1}
+.nav.scrolled{background:linear-gradient(rgba(14,9,6,.86),rgba(14,9,6,0))}
+.nav .mark{width:58px}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.nav ul a{transition:color .3s}.nav ul a:hover{color:var(--cream)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border:1px solid var(--line);border-radius:999px;
+  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  background:rgba(20,13,8,.35);transition:background .35s,color .35s,border-color .35s,transform .35s}
+.pill:hover{background:var(--cream);color:var(--bg);border-color:var(--cream)}
+.pill.fill{background:var(--amber);border-color:var(--amber);color:#1a0f07;font-weight:500}
+.pill.fill:hover{background:var(--cream);border-color:var(--cream)}
+.pill svg{width:16px;height:16px}
+@media(max-width:760px){.nav ul{display:none}.nav .mark{width:50px}}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;transition:background 1.1s ease,opacity .8s ease}
+#intro.see{background:transparent;pointer-events:none}
+#intro.gone{opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.intro-load{display:grid;justify-items:center;gap:26px;transition:opacity .6s}
+#intro.see .intro-load{opacity:0}
+.intro-load .mark{width:92px;animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45}}
+.bar{width:150px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;background:var(--amber);transform-origin:left;transform:scaleX(0);transition:transform .5s ease}
+.intro-line{position:absolute;left:0;right:0;bottom:calc(13vh + env(safe-area-inset-bottom));text-align:center;
+  font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--cream);opacity:0;transition:opacity 1s .5s;padding:0 20px}
+#intro.see .intro-line{opacity:.92}
+#intro.out .intro-line{opacity:0;transition:opacity .6s}
+.intro-line b{font-weight:500;color:var(--amber)}
+#skip{position:absolute;right:var(--pad);top:calc(18px + env(safe-area-inset-top));font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  pointer-events:auto;opacity:0;transition:opacity .6s .4s;padding:8px 0}
+#intro.see #skip{opacity:1}
+#intro.out #skip{opacity:0;pointer-events:none;transition:opacity .3s}
+
+/* hero */
+#hero{height:100vh;height:100svh;position:relative;display:flex;align-items:flex-end;padding:0 var(--pad) calc(9vh + env(safe-area-inset-bottom))}
+.hero-in{width:100%;display:grid;gap:18px;justify-items:center;text-align:center}
+.eyebrow{font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--amber);font-weight:400}
+.hero-ar{font-size:clamp(46px,9.5vw,112px);font-weight:700;line-height:1.25;color:var(--cream);text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.hero-en{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(18px,2.4vw,26px);color:var(--muted);max-width:30ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.rise{opacity:0;transform:translateY(28px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.ready .rise{opacity:1;transform:none}
+.ready .rise:nth-child(2){transition-delay:.12s}.ready .rise:nth-child(3){transition-delay:.24s}.ready .rise:nth-child(4){transition-delay:.36s}
+.cue{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));width:1px;height:34px;background:linear-gradient(var(--amber),transparent);
+  transform-origin:top;animation:cue 2.2s ease-in-out infinite;opacity:0;transition:opacity 1s 1.2s}
+.ready .cue{opacity:.8}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1) translateY(34px);opacity:0}}
+
+/* pinned story */
+.pin{position:relative}
+.pin>.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#craft{height:330vh}
+.beat{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(7.5vh + env(safe-area-inset-bottom));text-align:center;display:grid;gap:10px;justify-items:center;
+  opacity:0;transform:translateY(24px);will-change:opacity,transform;pointer-events:none}
+.beat .n{font-size:11px;letter-spacing:.34em;color:var(--amber);font-weight:400}
+.beat h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,5.2vw,62px);line-height:1.08;letter-spacing:-.01em}
+.beat h2 em{font-style:italic;color:var(--amber)}
+.beat p{color:var(--muted);max-width:36ch;font-size:clamp(14px,1.25vw,16.5px)}
+.scrim{position:fixed;left:0;right:0;bottom:0;height:46%;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(transparent,rgba(10,6,4,.82) 70%)}
+@media(min-width:900px){.scrim{height:26%}}
+.chapter{position:absolute;top:calc(84px + env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);
+  opacity:0;will-change:opacity}
+
+/* works */
+#works .caps{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(5.5vh + env(safe-area-inset-bottom));height:200px}
+.cap{position:absolute;left:0;right:0;bottom:0;display:grid;gap:8px;justify-items:center;text-align:center;
+  opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.cap.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.12s}
+.cap .tag{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);font-weight:400}
+.cap h3{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.4vw,56px);line-height:1.05;display:flex;align-items:baseline;gap:.4em;flex-wrap:wrap;justify-content:center}
+.cap h3 span[lang=ar]{font-size:.62em;color:var(--amber);font-weight:400}
+.cap p{color:var(--muted);max-width:38ch;font-size:clamp(13.5px,1.2vw,16px)}
+.cap a{margin-top:6px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--amber);padding-bottom:3px;font-weight:400}
+.count{position:absolute;top:calc(84px + env(safe-area-inset-top));left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);opacity:0;will-change:opacity}
+.count b{font-family:var(--serif);font-weight:300;font-size:22px;letter-spacing:0;color:var(--cream)}
+.count .track{flex:1;height:1px;background:var(--line);margin:0 18px;position:relative}
+.count .track i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--amber);transform-origin:left;transform:scaleX(0)}
+@media(min-width:900px){
+  #works .caps{left:auto;right:auto;width:min(29vw,440px);bottom:50%;transform:translateY(50%);height:260px;transition:left .01s}
+  #works .caps.L{left:var(--pad)}#works .caps.R{right:var(--pad)}
+  .cap{justify-items:start;text-align:left;bottom:auto;top:50%;transform:translateY(calc(-50% + 22px))}
+  .cap.on{transform:translateY(-50%)}
+  .cap h3{justify-content:flex-start}
+  .beat{right:auto;max-width:520px;text-align:left;justify-items:start;bottom:12vh}
+  #hero{align-items:center;padding-bottom:0}
+  .hero-in{justify-items:start;text-align:left;max-width:44vw}
+  .hero-ar{font-size:clamp(54px,6.2vw,104px)}
+  .hero-cta{justify-content:flex-start}
+  #works .caps::before{content:"";position:absolute;inset:-70px -90px;background:radial-gradient(closest-side,rgba(10,6,4,.9),rgba(10,6,4,.6) 60%,transparent);z-index:-1;border-radius:50%}
+}
+
+/* solid sections */
+.solid{position:relative;background:var(--bg)}
+.solid.first::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:16vh;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.sec-h{display:grid;gap:14px;margin-bottom:clamp(36px,6vw,70px)}
+.sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,6vw,78px);line-height:1.02;letter-spacing:-.015em;max-width:14ch}
+.sec-h h2 em{font-style:italic;color:var(--amber)}
+
+#quote{padding:clamp(70px,12vw,150px) 0 clamp(60px,9vw,120px);text-align:center}
+#quote .q-ar{font-size:clamp(34px,6.6vw,84px);font-weight:400;line-height:1.5;color:var(--cream)}
+#quote .q-ar span{color:var(--amber)}
+#quote .q-en{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:clamp(17px,2vw,24px);margin-top:18px}
+
+#process{padding:clamp(40px,7vw,90px) 0 clamp(70px,10vw,130px)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;perspective:1400px}
+.step{position:relative;padding:28px 24px 30px;border:1px solid var(--line);border-radius:18px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;
+  background:linear-gradient(160deg,rgba(138,90,52,.20),rgba(138,90,52,.03) 60%),var(--bg2);overflow:hidden;
+  transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s;will-change:transform}
+.step:hover{border-color:rgba(232,167,101,.5)}
+.step::after{content:"";position:absolute;inset:0;background:radial-gradient(260px 200px at var(--mx,50%) var(--my,0%),rgba(232,167,101,.16),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.step:hover::after{opacity:1}
+.step .num{position:absolute;top:14px;right:20px;font-family:var(--serif);font-weight:300;font-size:74px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(232,167,101,.45);transform:translateZ(40px)}
+.step .ar{font-family:var(--ar);font-size:22px;color:var(--amber);direction:rtl;text-align:left;transform:translateZ(26px)}
+.step h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.15;transform:translateZ(26px)}
+.step p{color:var(--muted);font-size:14.5px;transform:translateZ(14px)}
+@media(max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.step{min-height:200px}}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* order */
+#order{padding:clamp(60px,9vw,120px) 0 clamp(70px,10vw,130px);background:linear-gradient(var(--bg),var(--bg2))}
+.order-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,70px);align-items:center}
+@media(max-width:900px){.order-grid{grid-template-columns:1fr}}
+.stage{perspective:1100px;padding:10px 0 34px}
+.plaque{position:relative;aspect-ratio:16/10;border-radius:20px 26px 22px 30px/26px 20px 30px 22px;background:var(--woodimg,#6b4326) center/cover;
+  display:grid;place-items:center;padding:8% 9%;transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-12deg));
+  transition:transform .25s ease-out;will-change:transform;
+  box-shadow:0 1px 0 rgba(255,220,170,.25) inset,0 -10px 24px rgba(0,0,0,.45) inset,0 40px 70px -20px rgba(0,0,0,.8),0 14px 0 -2px #2a180c,0 15px 0 -2px #1b0f07}
+.plaque::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(60% 70% at var(--gx,30%) var(--gy,20%),rgba(255,214,160,.30),transparent 70%)}
+.plaque .txt{position:relative;text-align:center;font-family:var(--script);font-size:clamp(40px,8.6vw,96px);line-height:1.05;color:rgba(28,13,4,.9);
+  text-shadow:0 1.5px 0 rgba(255,214,160,.38),0 -1px 1.5px rgba(0,0,0,.7);transform:translateZ(1px);word-break:break-word;max-width:100%}
+.plaque .txt.ar{font-family:var(--ar);font-weight:700;direction:rtl;font-size:clamp(34px,7.2vw,82px);line-height:1.35}
+.plaque .sig{position:absolute;right:6%;bottom:7%;width:13%;opacity:.55}
+.plaque .sig .mark{background:#1c0d04}
+.form{display:grid;gap:20px}
+.form label{display:grid;gap:9px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.form input{font:inherit;font-size:17px;letter-spacing:0;text-transform:none;color:var(--cream);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:15px 16px;outline:0;transition:border-color .3s}
+.form input:focus{border-color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 15px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);transition:all .3s}
+.chip[aria-pressed=true]{background:var(--cream);color:var(--bg);border-color:var(--cream);font-weight:400}
+.form .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.note{font-size:12.5px;color:var(--dim);min-height:1.6em}
+
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:46px 0 calc(40px + env(safe-area-inset-bottom))}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.foot .mark{width:110px}
+.foot small{display:block;color:var(--dim);font-size:12px;max-width:52ch;margin-top:16px}
+.foot nav{display:grid;gap:8px;font-size:13.5px;color:var(--muted);text-align:right}
+@media(max-width:640px){.foot nav{text-align:left}}
+
+.nogl #gl{display:none}
+.nogl #hero{background:radial-gradient(80% 60% at 50% 35%,#4a2d18,var(--bg))}
+@media(prefers-reduced-motion:reduce){.rise,.reveal{transition:none}.cue,.intro-load .mark{animation:none}}
+</style>
+</head>
+<body class="lock">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="veil"></div><div class="grain"></div><div class="scrim" id="scrim"></div>
+
+<div id="intro" aria-hidden="true">
+  <div class="intro-load"><span class="mark"></span><div class="bar"><i id="barfill"></i></div></div>
+  <p class="intro-line">Crafted with Nature&rsquo;s Beauty &nbsp;<b>|</b>&nbsp; Handmade Woodwork</p>
+  <button id="skip">Skip</button>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#hero" aria-label="Nader Sader, home"><span class="mark"></span></a>
+  <ul>
+    <li><a href="#craft">The craft</a></li>
+    <li><a href="#works">Pieces</a></li>
+    <li><a href="#process">Process</a></li>
+  </ul>
+  <a class="pill" href="#order">Order a piece</a>
+</header>
+
+<main>
+  <section id="hero">
+    <div class="hero-in">
+      <p class="eyebrow rise">Handmade woodwork &middot; Lebanon</p>
+      <h1 class="hero-ar rise" lang="ar">خلّي لكل ذكرى فكرة</h1>
+      <p class="hero-en rise">Every memory deserves an idea. We carve yours into wood.</p>
+      <div class="hero-cta rise">
+        <a class="pill fill" href="#order">Start your piece</a>
+        <a class="pill" href="#works">See the work</a>
+      </div>
+    </div>
+    <span class="cue"></span>
+  </section>
+
+  <section id="craft" class="pin">
+    <div class="stick">
+      <p class="chapter" id="chap">The craft</p>
+      <div class="beat" data-a="0.02" data-b="0.30">
+        <span class="n">01</span>
+        <h2>It starts with a <em>memory.</em></h2>
+        <p>A name, a date, a face, a place. You bring the story.</p>
+      </div>
+      <div class="beat" data-a="0.36" data-b="0.64">
+        <span class="n">02</span>
+        <h2>Then the wood <em>answers.</em></h2>
+        <p>Every slab has its own grain, so no two pieces are ever the same.</p>
+      </div>
+      <div class="beat" data-a="0.70" data-b="1.4">
+        <span class="n">03</span>
+        <h2>Made to be <em>opened.</em></h2>
+        <p>Carved and engraved by hand, held shut by hidden magnets, kept for good.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="pin">
+    <div class="stick">
+      <div class="count" id="count"><span><b id="cnum">01</b> / 06</span><span class="track"><i id="ctrack"></i></span><span>Pieces</span></div>
+      <div class="caps" id="caps"></div>
+    </div>
+  </section>
+
+  <section id="quote" class="solid first">
+    <div class="wrap reveal">
+      <p class="q-ar" lang="ar">مش إنت اللي بتختار القطعة<br><span>القطعة بتختارك</span></p>
+      <p class="q-en">You don&rsquo;t choose the piece. The piece chooses you.</p>
+    </div>
+  </section>
+
+  <section id="process" class="solid">
+    <div class="wrap">
+      <div class="sec-h reveal">
+        <p class="eyebrow">From idea to gift</p>
+        <h2>Four steps, <em>one pair of hands.</em></h2>
+      </div>
+      <div class="steps">
+        <article class="step reveal"><span class="num">01</span><span class="ar">الذكرى</span><h3>The memory</h3><p>Tell us who it&rsquo;s for and what it should hold: a name, a date, a map, a face.</p></article>
+        <article class="step reveal"><span class="num">02</span><span class="ar">الفكرة</span><h3>The idea</h3><p>We sketch a concept around your story and choose the slab whose grain suits it.</p></article>
+        <article class="step reveal"><span class="num">03</span><span class="ar">الورشة</span><h3>The workshop</h3><p>Cut, carved, engraved and finished by hand. No shortcuts, no copies.</p></article>
+        <article class="step reveal"><span class="num">04</span><span class="ar">الهدية</span><h3>The gift</h3><p>Packaged with care and ready to hand over, anywhere in Lebanon.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="solid">
+    <div class="wrap">
+      <div class="sec-h reveal">
+        <p class="eyebrow">Your turn</p>
+        <h2>Type a name. <em>See it in wood.</em></h2>
+      </div>
+      <div class="order-grid">
+        <div class="stage reveal" id="stage">
+          <div class="plaque" id="plaque"><div class="txt" id="ptxt">Your Family</div><div class="sig"><span class="mark"></span></div></div>
+        </div>
+        <form class="form reveal" id="form" onsubmit="return false">
+          <label>What should it say?
+            <input id="pin" type="text" maxlength="24" value="Your Family" autocomplete="off" placeholder="A name, a word, a date">
+          </label>
+          <label>What kind of piece?
+            <div class="chips" id="chips">
+              <button type="button" class="chip" aria-pressed="true">Family sign</button>
+              <button type="button" class="chip" aria-pressed="false">Memory panel</button>
+              <button type="button" class="chip" aria-pressed="false">Family tree</button>
+              <button type="button" class="chip" aria-pressed="false">Gift box</button>
+              <button type="button" class="chip" aria-pressed="false">Something else</button>
+            </div>
+          </label>
+          <div class="row">
+            <a class="pill fill" id="send" href="https://ig.me/m/nadersader.lb" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>
+              Send this idea
+            </a>
+            <a class="pill" href="https://www.instagram.com/nadersader.lb/" target="_blank" rel="noopener">@nadersader.lb</a>
+          </div>
+          <p class="note" id="note">Your idea is copied, then Instagram opens so you can paste it to Nader.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="solid">
+    <div class="wrap foot">
+      <div>
+        <span class="mark"></span>
+        <small>Crafted with Nature&rsquo;s Beauty. Handmade Woodwork.<br>Concept demo prepared for Nader Sader. Not an official website. Photos &copy; Nader Sader, from @nadersader.lb.</small>
+      </div>
+      <nav>
+        <a href="https://www.instagram.com/nadersader.lb/" target="_blank" rel="noopener">Instagram</a>
+        <a href="#works">Pieces</a>
+        <a href="#order">Order a piece</a>
+      </nav>
+    </div>
+  </footer>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
